@@ -67,7 +67,7 @@ An Outcome is a measurable change in the business. The company is an online reta
 | `workforce_assistant_2026_11` | workforce_assistant | Hours | 400 | Held | Give teams time back |
 | `workforce_assistant_2026_12` | workforce_assistant | Hours | 269 | Pending | Give teams time back |
 
-All four goals roll up to `okr_profitable_growth_2026`. The goals, targets, and progress are in `sample_data_explorer/supporting_data/Objective.csv`, and all are made up. They stand in for a company's own goal-tracking system. An Objective can be a board goal, a strategic initiative, or the objective in an OKR (objectives and key results). This company uses OKRs, so its IDs start with `okr_`. CurrentValue is for November, in MeasureMonth. Hours returned include 489.30 from these workloads; the rest, up to 640, came from other work.
+All four goals roll up to `okr_profitable_growth_2026`. The goals, targets, and progress are in `sample_data_explorer/supporting_data/Objective.csv`, and all are made up. They stand in for a company's own goal-tracking system. An Objective can be a board goal, a team goal, or the objective in an OKR (objectives and key results). This company uses OKRs, so its IDs start with `okr_`. CurrentValue is for November, in MeasureMonth. Hours returned include 489.30 from these workloads; the rest, up to 640, came from other work.
 
 ## Results
 

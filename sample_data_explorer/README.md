@@ -47,7 +47,7 @@ Each dashboard opens with what it shows and what to point out. A good demo path 
 
 ## Objectives
 
-`ObjectiveId` on Outcome links a change in the business to the Objective it supports: a goal such as a board goal, a strategic initiative, or the objective in an OKR (objectives and key results). This company uses OKRs, so its IDs start with `okr_`. The goals themselves are in `supporting_data/Objective.csv`, which stands in for the company's own goal-tracking system and is **not a VEST dataset**. It loads as `ref.Objective`. To use your own, replace that file and keep its columns. `CurrentValue` is for `MeasureMonth`, the last full month. For a goal in USD, `MeasureVolume` is what the rate is divided by, such as orders in that month.
+`ObjectiveId` on Outcome links a change in the business to the Objective it supports: a goal such as a board goal, a team goal, or the objective in an OKR (objectives and key results). This company uses OKRs, so its IDs start with `okr_`. The goals themselves are in `supporting_data/Objective.csv`, which stands in for the company's own goal-tracking system and is **not a VEST dataset**. It loads as `ref.Objective`. To use your own, replace that file and keep its columns. `CurrentValue` is for `MeasureMonth`, the last full month. For a goal in USD, `MeasureVolume` is what the rate is divided by, such as orders in that month.
 
 Each Outcome names at most one Objective. To add up value under one, or across the Portfolio, use one claim for each Outcome plus any claims that adjust it: `IsDesignated` in `mart.value_detail` marks them. Objective progress is made up, and it covers everything the company did, not AI alone.
 
