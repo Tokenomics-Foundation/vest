@@ -1,23 +1,15 @@
-# Contributing
+# Feedback on VEST
 
-Thank you for contributing to VEST. Please open an issue to discuss significant changes before submitting a pull request.
+Thank you for your interest in VEST. Tokenomics Foundation staff write and maintain everything in this repository. We welcome your feedback, but we are not accepting pull requests for now.
 
-## Licensing
+## How to give feedback
 
-Contributions are accepted under the license that applies to the content changed. See [LICENSE.md](LICENSE.md). Identify any third-party material and its license in your pull request.
+Open an issue to report a problem, ask a question, or suggest an idea. Tell us what you're trying to do and what isn't working. Please describe the change you need instead of sending exact wording or code. You can also email hello@tokeneconomics.com.
 
-## Developer Certificate of Origin
+## For Foundation staff
 
-Every commit must be signed off to certify that you have the right to submit it under the [Developer Certificate of Origin](https://developercertificate.org/) (DCO). Use `-s` to add the sign-off:
+Sign off every commit to certify that you have the right to submit it under the [Developer Certificate of Origin](https://developercertificate.org/) (DCO). Use `-s` to add the sign-off:
 
 ```shell
 git commit -s -m "Your commit message"
 ```
-
-This adds a line with your name and email address, which will be public:
-
-```text
-Signed-off-by: Your Name <you@example.com>
-```
-
-To sign off your most recent commit after the fact, run `git commit --amend -s --no-edit`.
