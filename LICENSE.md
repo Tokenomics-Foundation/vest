@@ -24,6 +24,3 @@ When redistributing code, include the attribution text in [NOTICE](NOTICE), as A
 
 These licenses grant no rights to Tokenomics Foundation or VEST names or logos.
 
-## Contributions
-
-Contributions are accepted under the license that applies to the content changed. Every commit requires a Developer Certificate of Origin sign-off. See [CONTRIBUTING.md](CONTRIBUTING.md).
