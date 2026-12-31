@@ -1,0 +1,10 @@
+WorkloadId,ProductionCost,OverheadCost,TaskYieldPct,ScrapRatePct,FailedTaskPct,UnlinkedPct,NoTaskYetPct,ConfirmedOutcomes,PendingOutcomes,Amendments,ConfirmedSurvivalPct,CostPending,CostConfirmed,CostPerOutcomeQualified,CostPerOutcomeNetQuantity,Lens,BookedValue,ReportedValue,OpenEstimatedValue,MarginNetBooked,ROIBookedPct,MarginNetReported,ROIReportedPct
+catalog_enrichment,11.04,0.0,96.6,3.4,3.4,0.0,0.0,1,0,0,95.3,0.0,11.04,0.0491,0.0491,,,,,,,,
+checkout_fraud,3518.05,0.0,99.6,0.4,0.4,0.0,0.0,1,2,1,94.8,2063.38,1454.67,2.3965,2.3965,CRO,25494.0,,45066.0,24039.33,1653.0,,
+coding_agent,506.53,0.0,79.7,33.5,20.6,11.4,1.5,3,2,1,33.3,166.11,340.42,340.4233,,CPO,,4534.0,4364.5,,,4193.58,1232.0
+contract_review,76.75,29.92,95.6,14.3,4.3,1.2,8.9,0,1,0,,69.04,7.71,,,General Counsel,,,5661.7,,,,
+product_search,282.86,0.0,97.9,2.1,2.1,0.0,0.0,0,1,0,,282.86,0.0,,,CRO,,,2226.0,,,,
+sales_outreach_agent,197.45,0.0,57.6,47.5,38.6,8.9,0.0,1,0,0,0.0,0.0,197.45,,65.8162,CRO,,-405.4,,,,-602.85,-305.0
+soc_triage,246.98,0.0,88.9,13.5,10.7,2.9,0.0,3,1,0,100.0,96.92,150.06,50.0197,,"CISO, COO",,13936.6,3769.6,,,13786.54,9187.0
+support_bot,60.33,21.26,85.0,20.1,14.7,5.4,0.0,1,1,1,100.0,23.05,37.28,37.2818,0.1255,CCO,2524.5,,1623.5,2487.22,6671.0,,
+workforce_assistant,1784.1,0.0,92.6,7.4,7.4,0.0,0.0,1,1,0,83.9,717.35,1066.75,7.0646,2.6669,COO,,24800.0,16678.0,,,23733.25,2225.0

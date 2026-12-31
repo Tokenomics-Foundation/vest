@@ -1,0 +1,2 @@
+ServiceName,TelemetryExpected,Reason
+AWS Support,false,A fee for the account. No workload emits usage for it

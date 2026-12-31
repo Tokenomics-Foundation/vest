@@ -1,0 +1,4 @@
+TaskId,OutcomeId,WorkloadId,ServiceProviderName,BillingAccountId,ResourceId,ServiceName,SubAccountId,ModelId,TelemetryPeriodStart,TelemetryPeriodEnd,ActivityUnit,InvocationCount,InputTokenCount,OutputTokenCount,CacheReadTokenCount,CacheWriteTokenCount,InvocationDurationMs,ActivityQuantity,ActivityWeight
+UNLINKED,UNLINKED,support_bot,Anthropic,synthetic-org,,Claude API,synthetic-prod-app,claude-sonnet-5-5,2026-12-11T00:00:00Z,2026-12-12T00:00:00Z,,128,820552,67068,0,0,209583,,1155892
+UNLINKED,UNLINKED,support_bot,Anthropic,synthetic-org,,Claude API,synthetic-prod-app,claude-sonnet-5-5,2026-12-12T00:00:00Z,2026-12-13T00:00:00Z,,124,735448,60389,0,0,211650,,1037393
+UNLINKED,UNLINKED,support_bot,Anthropic,synthetic-org,,Claude API,synthetic-prod-app,claude-sonnet-5-5,2026-12-13T00:00:00Z,2026-12-14T00:00:00Z,,133,764663,55323,0,0,356173,,1041278

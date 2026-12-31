@@ -1,0 +1,134 @@
+Dataset|ColumnName|Role|Required|Meaning
+CostAndUsage|BilledCost|Fact|Yes|What the provider invoices for this row.
+CostAndUsage|BillingAccountId|Key|Yes|The account the bill belongs to.
+CostAndUsage|BillingAccountName|Attribute|FOCUS only|Display name of the billing account.
+CostAndUsage|BillingCurrency|Unit|Yes|Currency of every cost on the row.
+CostAndUsage|BillingPeriodEnd|Period|FOCUS only|End of the invoice month, not included in it.
+CostAndUsage|BillingPeriodStart|Period|FOCUS only|Start of the invoice month.
+CostAndUsage|ChargeCategory|Attribute|Yes|Kind of charge. Every row here is Usage.
+CostAndUsage|ChargeClass|Attribute|FOCUS only|Set only when a row corrects an earlier invoice. Empty here.
+CostAndUsage|ChargeDescription|Attribute|FOCUS only|The charge in plain words.
+CostAndUsage|ChargeFrequency|Attribute|FOCUS only|How often the charge recurs.
+CostAndUsage|ChargePeriodEnd|Period|Yes|End of the charged day, not included in it.
+CostAndUsage|ChargePeriodStart|Period|Yes|Start of the charged day. Joins to TelemetryPeriodStart.
+CostAndUsage|ConsumedQuantity|Fact|No|How much was used, in ConsumedUnit.
+CostAndUsage|ConsumedUnit|Unit|No|Tokens for model charges, Hours for the GPUs.
+CostAndUsage|ContractedCost|Fact|FOCUS only|Cost at the negotiated price. Equal to list here.
+CostAndUsage|ContractedUnitPrice|Fact|FOCUS only|Negotiated price per PricingUnit. Equal to list here.
+CostAndUsage|EffectiveCost|Fact|Yes|Cost after spreading any commitments. The cost every KPI uses.
+CostAndUsage|HostProviderName|Attribute|FOCUS only|Who runs the infrastructure underneath.
+CostAndUsage|InvoiceIssuerName|Attribute|FOCUS only|Who sends the invoice.
+CostAndUsage|ListCost|Fact|FOCUS only|Cost at the public price.
+CostAndUsage|ListUnitPrice|Fact|FOCUS only|Public price per PricingUnit.
+CostAndUsage|PricingCategory|Attribute|No|Pricing model. Every row here is Standard.
+CostAndUsage|PricingQuantity|Fact|FOCUS only|Usage in the unit the price is quoted in. Tokens divided by one million.
+CostAndUsage|PricingUnit|Unit|FOCUS only|Unit the price is quoted in.
+CostAndUsage|RegionId|Attribute|FOCUS only|Cloud region. GPUs only.
+CostAndUsage|RegionName|Attribute|FOCUS only|Display name of the region.
+CostAndUsage|ResourceId|Key|No|The billed machine. Filled for GPUs, empty for pay-per-token charges.
+CostAndUsage|ResourceName|Attribute|FOCUS only|Display name of the machine.
+CostAndUsage|ResourceType|Attribute|FOCUS only|Kind of resource.
+CostAndUsage|ServiceCategory|Attribute|FOCUS only|FOCUS grouping of services.
+CostAndUsage|ServiceName|Key|Yes|The provider's product, such as Claude API.
+CostAndUsage|ServiceProviderName|Key|Yes|Who sold the service.
+CostAndUsage|ServiceSubcategory|Attribute|FOCUS only|Finer FOCUS grouping of services.
+CostAndUsage|SkuId|Attribute|FOCUS only|What was priced: a model and a token type, or a machine.
+CostAndUsage|SkuMeter|Attribute|FOCUS only|What the meter counts, such as Output Tokens.
+CostAndUsage|SkuPriceDetails|Key|FOCUS only|Properties of the price as JSON. ModelId inside it is the model join key.
+CostAndUsage|SkuPriceId|Attribute|FOCUS only|The exact price that applied.
+CostAndUsage|SubAccountId|Key|No|Workspace or cloud account. Empty for Claude Chat and Claude Code.
+CostAndUsage|SubAccountName|Attribute|FOCUS only|Display name of the sub-account.
+Telemetry|TaskId|Key|Yes|The task that used the tokens, a cohort ID, or a reserved value.
+Telemetry|OutcomeId|Key|Yes|The outcome that task rolls up to, or UNLINKED.
+Telemetry|WorkloadId|Key|Yes|The AI product being measured. UNLINKED when nobody knows.
+Telemetry|ServiceProviderName|Key|Yes|Matches the same column on the bill.
+Telemetry|BillingAccountId|Key|Yes|Matches the same column on the bill.
+Telemetry|ResourceId|Key|No|The GPU that did the work. Empty for pay-per-token usage.
+Telemetry|ServiceName|Key|No|Matches the same column on the bill. Required when ResourceId is empty.
+Telemetry|SubAccountId|Key|No|Matches the same column on the bill.
+Telemetry|ModelId|Key|No|The model that answered. Matches ModelId inside SkuPriceDetails.
+Telemetry|TelemetryPeriodStart|Period|Yes|Start of the day. Matches ChargePeriodStart.
+Telemetry|TelemetryPeriodEnd|Period|Yes|End of the day, not included in it.
+Telemetry|ActivityUnit|Unit|No|Unit of ActivityQuantity. Set only when that is set.
+Telemetry|InvocationCount|Fact|No|Model and tool calls. Empty when the source was a log.
+Telemetry|InputTokenCount|Fact|No|All prompt tokens, with cache reads and writes already inside it.
+Telemetry|OutputTokenCount|Fact|No|Tokens the model wrote.
+Telemetry|CacheReadTokenCount|Fact|No|Prompt tokens served from cache. A part of InputTokenCount.
+Telemetry|CacheWriteTokenCount|Fact|No|Prompt tokens saved to cache. A part of InputTokenCount.
+Telemetry|InvocationDurationMs|Fact|No|Time spent in calls, in milliseconds. Empty when the source was a log.
+Telemetry|ActivityQuantity|Fact|No|Usage from logs or machines: total tokens, or GPU-hours.
+Telemetry|ActivityWeight|Fact|Yes|This row's size for sharing cost. Tokens are scaled by their relative price.
+Task|TaskId|Key|Yes|The piece of work being judged: a session, pull request, alert, or cohort.
+Task|TaskName|Attribute|No|Readable label from the system of record.
+Task|OutcomeId|Key|Yes|The outcome it rolls up to, or UNLINKED if there is none.
+Task|WorkloadId|Key|Yes|The AI product it belongs to.
+Task|UpstreamOutcomeId|Key|No|An earlier outcome that started this task, such as a contained breach. It can belong to another workload.
+Task|ParentTaskId|Key|No|The larger task this one is part of, such as the ticket for a pull request or the release for a ticket.
+Task|TaskPeriodStart|Period|Yes|When the task began.
+Task|TaskPeriodEnd|Period|Yes|When the task ended. A running task has no end, so it has no row.
+Task|TaskReportedDateTime|Period|Yes|When this row was first entered.
+Task|TaskUpdatedDateTime|Period|Yes|When this row last changed.
+Task|TaskJudgedById|Status|No|Who or what decided pass or fail.
+Task|TaskJudgedByRole|Status|No|Agent, System, or the person's role.
+Task|TaskType|Attribute|Yes|Kind of work. Yield should be compared within one type.
+Task|TaskQualityBarMet|Status|Yes|Gate 1. Did the work pass inspection?
+Task|TaskUnit|Unit|Yes|Unit of every quantity on the row.
+Task|AttemptedTaskCount|Fact|Yes|1 for a single task, the volume for a cohort, 0 for UNLINKED.
+Task|QualifiedTaskCount|Fact|Yes|How many of those passed.
+Task|BaselineTaskQuantity|Fact|No|What the work took before AI. Used only for something to reduce, such as time. Credited once when work is retried.
+Task|ObservedTaskQuantity|Fact|Yes|What it took, or produced, with AI. Leaves out friction and rework.
+Task|TaskFrictionQuantity|Fact|Yes|Human checking and light editing.
+Task|TaskReworkPenaltyQuantity|Fact|Yes|Human cleanup after a failure.
+Task|NetTaskQuantity|Fact|No|Amount saved against the baseline, or results left after friction and rework. Empty when time has no baseline.
+Task|TaskMetrics|Attribute|No|Extra measures as JSON, such as TurnCount and UserRating.
+Outcome|OutcomeId|Key|Yes|The change in the business, such as support contacts avoided in a month. Belongs to exactly one workload.
+Outcome|OutcomeName|Attribute|No|Readable label, named for what changed.
+Outcome|WorkloadId|Key|Yes|The AI product it belongs to.
+Outcome|WorkloadName|Attribute|No|Readable name of the workload.
+Outcome|OutcomeEntryNumber|Key|Yes|1 records the result. 2 and up change it after confirmation.
+Outcome|OutcomePeriodStart|Period|Yes|When work on the result began.
+Outcome|OutcomePeriodEnd|Period|Yes|When the result was delivered, or the date it is expected. Confirmation comes later.
+Outcome|OutcomeStatus|Status|Yes|Pending while the window is open. Confirmed once it closes, and then frozen.
+Outcome|OutcomeReportedDateTime|Period|Yes|When this entry was first recorded. For planned work, that is before the work starts.
+Outcome|OutcomeUpdatedDateTime|Period|Yes|When this entry last changed. Claims count entries up to their cutoff by this time.
+Outcome|OutcomeConfirmationDueDateTime|Period|No|When the window is due to close: OutcomePeriodEnd plus the window for the OutcomeType. Required while Pending. Empty on amendments and UNLINKED.
+Outcome|OutcomeConfirmedDateTime|Period|No|When the entry was confirmed. Empty while Pending.
+Outcome|OutcomeConfirmedById|Status|No|Who or what accepted the result as final.
+Outcome|OutcomeConfirmedByRole|Status|No|Role of that person, or System. Never the agent that did the work.
+Outcome|OutcomeType|Attribute|Yes|Kind of result. Each type has its own confirmation window.
+Outcome|ObjectiveId|Key|No|The Objective this change supports, from the company's own goal-tracking system. At most one. Empty if it supports none.
+Outcome|OutcomeEntryNotes|Attribute|No|Why the entry failed or changed.
+Outcome|OutcomeQualityBarMet|Status|Yes|Gate 2. Did the result hold up after delivery?
+Outcome|OutcomeUnit|Unit|Yes|Unit of every quantity on the row.
+Outcome|AttemptedOutcomeCount|Fact|Yes|1 for a single result, the volume for a cohort, 0 on amendments and UNLINKED.
+Outcome|QualifiedOutcomeCount|Fact|Yes|How many held up. Negative on an amendment that takes a result back.
+Outcome|BaselineOutcomeQuantity|Fact|No|What it took before AI. Required for something to reduce, such as time, and empty when results are counted.
+Outcome|ObservedOutcomeQuantity|Fact|Yes|What it took, or produced, with AI. Leaves out friction and rework.
+Outcome|OutcomeFrictionQuantity|Fact|Yes|Human checking, in OutcomeUnit.
+Outcome|OutcomeReworkPenaltyQuantity|Fact|Yes|Cleanup and recalls, in OutcomeUnit.
+Outcome|NetOutcomeQuantity|Fact|Yes|What is left. The number Value is built on. Add entries to get an outcome's net.
+Outcome|OutcomeMetrics|Attribute|No|Extra measures as JSON, such as a survey rating.
+Value|WorkloadId|Key|Yes|The AI product it belongs to.
+Value|OutcomeId|Key|Yes|The outcome being valued, across all its entries.
+Value|ValueClaimId|Key|Yes|One claim. Unique on every row.
+Value|OriginalValueClaimId|Key|No|Filled only on an adjusting claim, with the original claim it adjusts. Empty on an original. Never names another adjustment.
+Value|ValuePeriodStart|Period|Yes|Start of the outcome's period, or of the month an adjustment lands in.
+Value|ValuePeriodEnd|Period|Yes|End of that period, not included in it.
+Value|ValueStatus|Status|Yes|Reported is a benefit someone states. Booked is attested and in a budget or ledger.
+Value|ValueReportedDateTime|Period|Yes|When the claim was first made.
+Value|ValueReportedById|Status|No|Who made the claim. Required when Booked.
+Value|ValueUpdatedDateTime|Period|Yes|When the claim last changed.
+Value|ValueAttestedDateTime|Period|No|When someone else confirmed it. Required when Booked.
+Value|ValueAttestedById|Status|No|Who confirmed it. Never the person who made the claim.
+Value|ValueAttestedByRole|Status|No|Role of that person. Never the same role as StakeholderRole.
+Value|StakeholderRole|Key|Yes|Whose view of worth this is. The lens.
+Value|ValueCategory|Attribute|Yes|Kind of benefit, such as Cost Reduction.
+Value|ValueOutcomeCutoffDateTime|Period|No|Only outcome entries updated by this time count toward the claim.
+Value|ConversionMultiplier|Fact|Yes|Worth per unit of net outcome. On friction and rework adjustments, worth per minute.
+Value|ValueBookedDestination|Attribute|No|Budget or ledger line. Required when Booked.
+Value|EvidenceSystemName|Attribute|No|Where the evidence is kept.
+Value|EvidenceId|Attribute|No|The evidence itself, as a fixed version.
+Value|ValueUnit|Unit|Yes|USD, Hours, or Risk Points. Never add across units.
+Value|PlannedValue|Fact|No|Worth approved when the work was funded.
+Value|EstimatedValue|Fact|No|Worth expected if the outcome holds.
+Value|RealizedValue|Fact|No|Worth after confirmation. Empty while the outcome is Pending.

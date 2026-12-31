@@ -1,0 +1,6 @@
+ObjectiveId,ParentObjectiveId,ObjectiveLevel,ObjectiveName,ObjectiveOwnerRole,MeasureName,MeasureUnit,BaselineValue,TargetValue,CurrentValue,ObjectiveStatus,MeasureVolume,MeasureMonth,ObjectivePeriodStart,ObjectivePeriodEnd,ObjectiveUpdatedDateTime
+okr_profitable_growth_2026,,Company,Grow profitably,CEO,Operating margin,Percent,8,10,9.4,At Risk,,2026-11-01T00:00:00Z,2026-01-01T00:00:00Z,2027-01-01T00:00:00Z,2026-12-21T00:00:00Z
+okr_online_orders_2026,okr_profitable_growth_2026,Team,Grow online orders,CRO,Completed orders a month,Orders,38000,42000,40300,At Risk,,2026-11-01T00:00:00Z,2026-01-01T00:00:00Z,2027-01-01T00:00:00Z,2026-12-21T00:00:00Z
+okr_support_cost_2026,okr_profitable_growth_2026,Team,Lower support cost,CCO,Support cost per order,USD,2.1,1.4,1.46,On Track,40300,2026-11-01T00:00:00Z,2026-01-01T00:00:00Z,2027-01-01T00:00:00Z,2026-12-21T00:00:00Z
+okr_safe_store_2026,okr_profitable_growth_2026,Team,Keep the store safe and available,CIO,Unplanned downtime hours a month,Downtime Hours,3,1,1.7,At Risk,,2026-11-01T00:00:00Z,2026-01-01T00:00:00Z,2027-01-01T00:00:00Z,2026-12-21T00:00:00Z
+okr_team_time_2026,okr_profitable_growth_2026,Team,Give teams time back,COO,Hours returned a month,Hours,0,680,640,On Track,,2026-11-01T00:00:00Z,2026-01-01T00:00:00Z,2027-01-01T00:00:00Z,2026-12-21T00:00:00Z

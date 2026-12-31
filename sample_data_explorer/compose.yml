@@ -1,0 +1,45 @@
+name: vest-explorer
+
+x-image: &image
+  image: vest-explorer:0.1
+  build: ./superset
+
+services:
+  # Builds the DuckDB file from the CSVs, checks the data, then exits.
+  loader:
+    <<: *image
+    command: ["python", "loader.py"]
+    user: root                 # reads your CSV and SQL files whatever their permissions; the mounts are read only
+    volumes:
+      - ../sample_data:/csv:ro            # the five VEST datasets
+      - ./supporting_data:/support:ro     # Objectives and arrival times
+      - ./sql:/sql:ro
+      - warehouse:/warehouse
+
+  # Apache Superset: SQL Lab for queries, 22 dashboards ready to open.
+  superset:
+    <<: *image
+    depends_on:
+      loader:
+        condition: service_completed_successfully
+    environment:
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}      # used on first start only
+      RESET_DASHBOARDS: ${RESET_DASHBOARDS:-0}      # 1 restores the shipped dashboards over your edits
+      WORKERS: ${WORKERS:-2}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8088}:8088"
+    volumes:
+      - warehouse:/warehouse:ro
+      - state:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8088/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 180s
+    restart: unless-stopped
+
+volumes:
+  warehouse:
+  state:

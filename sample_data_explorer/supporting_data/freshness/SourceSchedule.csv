@@ -1,0 +1,4 @@
+Dataset,ServiceProviderName,FirstDeliveryHours,FirstDeliveryShare,FinalDeliveryHours,CutoffDays,Notes
+CostAndUsage,Anthropic,30,0.92,54,3,First file is short of the last hours; the next one replaces it
+CostAndUsage,AWS,54,0.95,102,5,"Runs two days behind, then settles"
+Telemetry,,0.1,1,0.1,1,Minutes after the period ends
